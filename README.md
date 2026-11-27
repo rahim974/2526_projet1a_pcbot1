@@ -162,13 +162,13 @@ The chosen hardware architecture is sized to let PC_BOT eventually **map its env
 
 ## Schematic (KiCad)
 
-The KiCad files are available in the [/Kicad10](./Kicad10) folder of the repository.
+The KiCad files are available in the [/hardware/kicad](./hardware/kicad) folder of the repository.
 
 ---
 
 ## BOM
 
-Available here: [BOM](/Kicad10/bom/ibom.html)
+Available here: [BOM](./hardware/kicad/bom/ibom.html)
 
 ---
 
@@ -273,22 +273,39 @@ git clone git@github.com:rahim974/2526_projet1a_pcbot1.git
 cd 2526_projet1a_pcbot1
 ```
 
+### Repository Structure
+
+```
+2526_projet1a_pcbot1/
+├── firmware/
+│   ├── nrf_emetteur/     # nRF24L01+ transmitter (STM32CubeIDE)
+│   ├── nrf_recepteur/    # nRF24L01+ receiver (STM32CubeIDE)
+│   ├── test_tof/         # ToF sensor (VL53L0X) unit test
+│   ├── test_imu/         # LSM6DSOX IMU unit test
+│   └── motor/            # Motor control module
+├── hardware/
+│   ├── kicad/            # Schematic, PCB, BOM, Gerbers, CubeMX .ioc
+│   ├── mechanical/       # 3D models (STEP/STL)
+│   └── datasheets/       # Component datasheets
+└── docs/                 # Diagrams and notes
+```
+
 ---
 
 ## Git Workflow
 
+The `main` branch always holds the latest working version. Each change is made on its own branch and merged through a Pull Request.
+
 ```bash
-# Get the latest version
-git pull
-
-# Check the state of your changes
-git status
-
-# Add and push your changes
-git add .
+git checkout main && git pull            # start from an up-to-date main
+git checkout -b feat/short-description  # one branch per feature or fix
+git add <files>
 git commit -m "feat: description of the change"
-git push
+git push -u origin feat/short-description
+# then open a Pull Request to main on GitHub
 ```
+
+Commit messages follow the `type: description` convention (`feat`, `fix`, `docs`, `refactor`, `chore`).
 
 ---
 

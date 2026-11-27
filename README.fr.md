@@ -162,13 +162,13 @@ L'architecture matérielle choisie est dimensionnée pour permettre à terme à 
 
 ## Schématique (KiCad)
 
-Les fichiers KiCad sont disponibles dans le dossier [/Kicad10](./Kicad10) du dépôt.
+Les fichiers KiCad sont disponibles dans le dossier [/hardware/kicad](./hardware/kicad) du dépôt.
 
 ---
 
 ## BOM
 
-À retrouver ici : [BOM](/Kicad10/bom/ibom.html)
+À retrouver ici : [BOM](./hardware/kicad/bom/ibom.html)
 
 ---
 
@@ -273,22 +273,39 @@ git clone git@github.com:rahim974/2526_projet1a_pcbot1.git
 cd 2526_projet1a_pcbot1
 ```
 
+### Structure du dépôt
+
+```
+2526_projet1a_pcbot1/
+├── firmware/
+│   ├── nrf_emetteur/     # Émetteur nRF24L01+ (STM32CubeIDE)
+│   ├── nrf_recepteur/    # Récepteur nRF24L01+ (STM32CubeIDE)
+│   ├── test_tof/         # Test unitaire du capteur ToF (VL53L0X)
+│   ├── test_imu/         # Test unitaire de l'IMU LSM6DSOX
+│   └── motor/            # Module de contrôle des moteurs
+├── hardware/
+│   ├── kicad/            # Schéma, PCB, BOM, Gerbers, .ioc CubeMX
+│   ├── mechanical/       # Modèles 3D (STEP/STL)
+│   └── datasheets/       # Datasheets des composants
+└── docs/                 # Diagrammes et notes
+```
+
 ---
 
 ## Workflow Git
 
+La branche `main` contient toujours la dernière version fonctionnelle. Chaque modification se fait sur sa propre branche puis est fusionnée via une Pull Request.
+
 ```bash
-# Récupérer la dernière version
-git pull
-
-# Vérifier l'état de vos modifications
-git status
-
-# Ajouter et pousser vos modifications
-git add .
+git checkout main && git pull            # partir d'un main à jour
+git checkout -b feat/courte-description # une branche par fonctionnalité ou correctif
+git add <fichiers>
 git commit -m "feat: description de la modification"
-git push
+git push -u origin feat/courte-description
+# puis ouvrir une Pull Request vers main sur GitHub
 ```
+
+Les messages de commit suivent la convention `type: description` (`feat`, `fix`, `docs`, `refactor`, `chore`).
 
 ---
 

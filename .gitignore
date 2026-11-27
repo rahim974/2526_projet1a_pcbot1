@@ -1,2 +1,27 @@
+# --- macOS ---
 .DS_Store
-Kicad10/.history/
+__MACOSX/
+
+# --- STM32CubeIDE : builds ---
+Debug/
+Release/
+*.o
+*.d
+*.su
+*.cyclo
+*.elf
+*.map
+*.list
+
+# --- KiCad : fichiers locaux, caches et sauvegardes ---
+*-backups/
+.history/
+fp-info-cache
+*.kicad_prl
+*.lck
+\#auto_saved_files\#
+_autosave-*
+*-bak
+
+# --- Archives générées (à publier dans une Release GitHub) ---
+*.zip
